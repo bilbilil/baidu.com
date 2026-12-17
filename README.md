@@ -4,8 +4,11 @@ GitHub Pages serves this repository from the root of the `main` branch.
 
 - Main page: `index.html`
 - Additional page: `index1.html`
+- Traffic statistics: `stats.html` (`https://bilbilil.github.io/baidu.com/stats.html`)
 
 Site URL: https://bilbilil.github.io/baidu.com/
+
+Traffic counts use Busuanzi for site-wide page views (PV) and visitors (UV). Counter data is processed by the third-party service; the standalone statistics page shows cumulative counts.
 
 ## 管理页面内容
 

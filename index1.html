@@ -860,5 +860,24 @@
   })();
   </script>
   <!-- [/PAGE:SCRIPT] -->
+  <script>
+    (function () {
+      var trackingElements = document.createElement('span');
+      trackingElements.hidden = true;
+      trackingElements.innerHTML =
+        '<span id="busuanzi_container_site_pv"><span id="busuanzi_value_site_pv"></span></span>' +
+        '<span id="busuanzi_container_site_uv"><span id="busuanzi_value_site_uv"></span></span>' +
+        '<span id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv"></span></span>';
+      document.body.appendChild(trackingElements);
+
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+      script.addEventListener('error', function () {
+        console.error('Traffic statistics could not be loaded from Busuanzi.');
+      });
+      document.head.appendChild(script);
+    })();
+  </script>
 </body>
 </html>

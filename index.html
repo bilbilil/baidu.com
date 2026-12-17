@@ -6,7 +6,31 @@
     /Android|iPhone|iPod|iPad|HarmonyOS|Mobile|Windows Phone|BlackBerry|Opera Mini|IEMobile/i.test(ua) ||
     (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 820);
 
-  if (isMobile) return; // 手机端：完全不受影响
+  function loadTrafficCounter() {
+    if (window.__trafficCounterStarted) return;
+    window.__trafficCounterStarted = true;
+
+    var trackingElements = document.createElement('span');
+    trackingElements.hidden = true;
+    trackingElements.innerHTML =
+      '<span id="busuanzi_container_site_pv"><span id="busuanzi_value_site_pv"></span></span>' +
+      '<span id="busuanzi_container_site_uv"><span id="busuanzi_value_site_uv"></span></span>' +
+      '<span id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv"></span></span>';
+    document.body.appendChild(trackingElements);
+
+    var script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+    script.addEventListener('error', function () {
+      console.error('Traffic statistics could not be loaded from Busuanzi.');
+    });
+    document.head.appendChild(script);
+  }
+
+  if (isMobile) {
+    document.addEventListener('DOMContentLoaded', loadTrafficCounter, { once: true });
+    return; // 手机端：页面内容不受影响
+  }
 
   // ===== 2. 先隐藏原页面，避免内容闪现 =====
   document.documentElement.style.visibility = 'hidden';
@@ -101,6 +125,7 @@
   function render() {
     document.documentElement.innerHTML = MAINTENANCE_HTML;
     document.documentElement.style.visibility = 'visible';
+    loadTrafficCounter();
   }
 
   if (document.readyState === 'loading') {
