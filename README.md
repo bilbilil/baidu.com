@@ -14,6 +14,7 @@ Traffic counts use Busuanzi for site-wide page views (PV) and visitors (UV). Cou
 ## 管理页面内容
 
 也可以打开网站管理入口：[https://bilbilil.github.io/baidu.com/admin.html](https://bilbilil.github.io/baidu.com/admin.html)。
+管理入口是公开说明页；实际内容修改仍要求登录有仓库写入权限的 GitHub 账号。
 
 1. 登录 [Pages CMS](https://app.pagescms.org/) 并使用有此仓库写入权限的 GitHub 账号。
 2. 首次使用时，将 Pages CMS GitHub App 安装到 `bilbilil` 账号，并允许访问 `baidu.com` 仓库。
